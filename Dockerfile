@@ -19,7 +19,7 @@ RUN mvn -B -Dmaven.repo.local=/m2 clean package -DskipTests
 # Stage 2: bundle the (manually downloaded, license-gated) Mule Standalone
 # Runtime with the built app. The zip is NOT committed to this repo -- see
 # README.md for how to obtain it before building this image.
-FROM eclipse-temurin:17.0.21_9-jre-jammy@sha256:2a9eb226abb654c9d1f91b53cf638d20cb3abb726d1b18a67909c29515545469
+FROM eclipse-temurin:17.0.21_9-jre-jammy@sha256:57587209f7b7f291c66fe80c9779efa9dde4ec199160cbb5c38ec2fe27a78bc4
 ENV MULE_HOME=/opt/mule
 
 RUN apt-get update && apt-get install -y --no-install-recommends unzip curl \

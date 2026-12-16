@@ -47,6 +47,8 @@ claude mcp add --transport http mule-weather https://mule-demo.matheusribeiro.de
 
 `test/mcp-contract-test.mjs` checks the contract the way an agent uses it: initialize, `tools/list`, both tools, a tool error and partial failure. It has no dependencies and works against local or production (`MCP_URL=https://mule-demo.matheusribeiro.dev.br/mcp node test/mcp-contract-test.mjs`).
 
+**Why not MCP Bridge?** MuleSoft's [MCP Bridge](https://docs.mulesoft.com/agent-fabric/services-create-mcp-server) turns an existing API into an MCP server without code: each selected operation becomes a tool, and each tool call becomes an HTTP request to the API. I'd pick it when the operations already answer a whole question, the spec is well described, and a managed Omni Gateway is in place. I wrote this server by hand because I wanted control over the error text the agent reads, the per-call tracing and the input limits, and because this demo runs on a standalone runtime with no Anypoint Platform behind it.
+
 Licensing note: the MCP Connector declares `requiredProduct: MULE_EE` with `allowsEvaluation: true`. On this demo's unlicensed runtime it runs in evaluation mode, which is fine for a personal, non-commercial demo but would need a MuleSoft subscription in a real deployment.
 
 No API keys anywhere — [Open-Meteo](https://open-meteo.com) is free and keyless, so there's nothing secret to configure or leak.

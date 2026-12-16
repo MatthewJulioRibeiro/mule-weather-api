@@ -213,6 +213,15 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # Synced to the VM with the source, so its build doesn't download everything
+      # again (2,180 files per deploy). On a cache miss it downloads, as before.
+      - name: Restore the Maven dependencies (saved by the test job)
+        uses: actions/cache/restore@v6
+        with:
+          path: m2
+          key: m2-${{ hashFiles('pom.xml', 'Dockerfile') }}
+          restore-keys: m2-
+
       - name: Set up SSH
         uses: webfactory/ssh-agent@v0.10.0
         with:
@@ -232,7 +241,8 @@ jobs:
             set -e
             cp ~/mule-runtime/mule-standalone.zip ~/mule-weather-api/runtime/mule-standalone.zip
             cd ~/mule-weather-api
-            docker build -t mule-weather-api .
+            # A stalled build fails here, before the running container is touched.
+            timeout 10m docker build --progress=plain -t mule-weather-api .
             docker stop mule-weather-api-app 2>/dev/null || true
             docker rm mule-weather-api-app 2>/dev/null || true
             docker run -d --name mule-weather-api-app \

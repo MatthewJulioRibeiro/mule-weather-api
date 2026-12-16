@@ -1,5 +1,7 @@
 target/
 runtime/*.zip
+m2/*
+!m2/README.md
 .DS_Store
 *.log
 .idea/

@@ -39,6 +39,15 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
+      # Saved at the end of a green job, only when the key is new. A changed
+      # pom starts from the latest cache and downloads just the difference.
+      - name: Maven dependencies cache
+        id: m2
+        uses: actions/cache@v6
+        with:
+          path: m2
+          key: m2-${{ hashFiles('pom.xml', 'Dockerfile') }}
+          restore-keys: m2-
       - name: Build the app in the Dockerfile's pinned build stage
         # Maven downloads sometimes stall for ~57 min (3 runs in Dec 2026); a normal
         # build takes ~2 min. Only a timeout (124) is retried: real errors fail at once.
@@ -50,6 +59,13 @@ jobs:
             echo "::warning::docker build hit the 8 min limit (attempt $i of 3)"
           done
           exit 1
+      - name: Copy the Maven dependencies out of the image, for the cache
+        if: steps.m2.outputs.cache-hit != 'true'
+        run: |
+          id=$(docker create mule-weather-api-build)
+          docker cp "$id:/m2/." m2/
+          docker rm "$id"
+          du -sh m2
 
   # Puts the runtime zip in the Actions cache (main only: needs the VM's SSH key).
   runtime-cache:
@@ -106,6 +122,13 @@ jobs:
 
       - name: Check the runtime is the expected file
         run: echo "${MULE_RUNTIME_SHA256}  runtime/mule-standalone.zip" | sha256sum -c -
+
+      - name: Restore the Maven dependencies (saved by the test job)
+        uses: actions/cache/restore@v6
+        with:
+          path: m2
+          key: m2-${{ hashFiles('pom.xml', 'Dockerfile') }}
+          restore-keys: m2-
 
       - name: Build the full image
         # Same stall guard as the test job.

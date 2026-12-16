@@ -11,7 +11,10 @@ FROM maven:3.9.16-eclipse-temurin-17@sha256:1a352420f7aba21f5ad08df31bab55f74c01
 WORKDIR /app
 COPY pom.xml mule-artifact.json ./
 COPY src ./src
-RUN mvn -q -B clean package -DskipTests
+# m2/ is empty except in CI, which restores it from a cache (see m2/README.md).
+COPY m2 /m2
+# No -q: if a download stalls, the last "Downloading from" line says where.
+RUN mvn -B -Dmaven.repo.local=/m2 clean package -DskipTests
 
 # Stage 2: bundle the (manually downloaded, license-gated) Mule Standalone
 # Runtime with the built app. The zip is NOT committed to this repo -- see

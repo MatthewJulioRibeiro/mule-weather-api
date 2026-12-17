@@ -231,8 +231,9 @@ jobs:
         run: |
           mkdir -p ~/.ssh
           ssh-keyscan -H "${{ secrets.MULE_VM_HOST }}" >> ~/.ssh/known_hosts
+          # The leading slash matters: a bare 'runtime' also skips m2/org/mule/runtime.
           rsync -az --delete \
-            --exclude 'runtime' --exclude 'target' --exclude '.git' \
+            --exclude '/runtime' --exclude '/target' --exclude '/.git' \
             ./ "${{ secrets.MULE_VM_USER }}@${{ secrets.MULE_VM_HOST }}:~/mule-weather-api/"
 
       - name: Build and restart container on VM

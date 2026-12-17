@@ -23,7 +23,7 @@ Server-side proxy to [Photon](https://photon.komoot.io), Komoot's free OpenStree
 
 ### `POST /mcp`: the same API as tools for AI agents (MCP)
 
-The weather capability is also served over the [Model Context Protocol](https://modelcontextprotocol.io), so an AI agent (Claude, Cursor, VS Code, a company's own agent) can discover it and call it as tools, using MuleSoft's official **MCP Connector** (`com.mulesoft.connectors:mule-mcp-connector` 1.7.3, Streamable HTTP transport, protocol `2025-06-18`):
+The weather capability is also served over the [Model Context Protocol](https://modelcontextprotocol.io), so an AI agent (Claude, Cursor, VS Code, a company's own agent) can discover it and call it as tools, using MuleSoft's official **MCP Connector** (`com.mulesoft.connectors:mule-mcp-connector` 1.7.5, Streamable HTTP transport, protocol `2025-06-18`):
 
 | Tool | Arguments | Runs |
 |---|---|---|

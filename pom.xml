@@ -23,7 +23,7 @@
             <plugin>
                 <groupId>org.mule.tools.maven</groupId>
                 <artifactId>mule-maven-plugin</artifactId>
-                <version>4.10.4</version>
+                <version>4.10.5</version>
                 <extensions>true</extensions>
             </plugin>
             <plugin>
